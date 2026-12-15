@@ -1,0 +1,1248 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,top=1.02in,bottom=1.04in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,enumitem}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{163552}
+\definecolor{blue}{HTML}{12616A}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+pdftitle={Coincidence rank and the Homological Pisot Conjecture}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Coincidence rank and the Homological Pisot Conjecture}}
+\fancyhead[R]{\small\color{blue}\textsf{Research draft}}
+\fancyfoot[L]{\footnotesize\color{ink}10 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\setlist{nosep,leftmargin=1.8em}
+\raggedbottom
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\ev}{\operatorname{evrank}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\co}{\operatorname{cr}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\lmax}{\ell_{\max}}
+\newcommand{\lmin}{\ell_{\min}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\widetilde}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{blue}REVISED RESEARCH DRAFT \quad / \quad 10 DECEMBER 2026}
+\par\vspace{7pt}
+\noindent{\LARGE\bfseries\color{ink}Coincidence rank and the\\[3pt] Homological Pisot Conjecture\par}
+\vspace{6pt}
+\noindent\textit{A proposed proof using labelled strands and reduction at a prime}
+\par\medskip
+\noindent\textbf{Abstract.}
+We give a proposed proof of the norm-power version of the Coincidence
+Rank Conjecture of Barge, Bruin, Jones and Sadun. If a prime $p$ divides
+the coincidence rank and is coprime to the expansion norm, we show that
+the eventual rank of a proper return matrix over $\F_p$ exceeds the degree
+of the expansion. This forces an additional rational cohomology class.
+The construction uses a sum over coincidence classes on a half-line.
+Its endpoint correction converts certain differences into finite chains
+of whole labelled tiles. We give two proofs of the rank obstruction,
+one by completion and one by finite matrix products and Krull intersection.
+
+\section{Statement and the obstruction from a trap}
+We use primitive substitutions of a finite alphabet by nonempty words, the
+two-sided legal hull and positive self-similar lengths. Tiles carry their labels.
+The flow translates tilings on the line. Spectrum refers to the unique invariant
+probability measure. The expansion $\lambda$ is the Perron eigenvalue of the
+incidence matrix, so the length of $\sigma(i)$ is $\lambda$ times that of $i$.
+Assume $\lambda>1$ is Pisot (a real algebraic integer with all other conjugates of modulus less than one). Write $K=\Q(\lambda)$,
+$d=[K:\Q]$, $N=|\Norm_{K/\Q}(\lambda)|$, and let $c$ denote the minimum
+cardinality of a fibre of the maximal equicontinuous factor (MEF).
+
+\begin{theorem}\label{main}
+For a primitive one-dimensional Pisot substitution $\sigma$, if
+$\dim_{\Q}\check H^1(\Omega_\sigma;\Q)=d$, then $c\mid N^a$ for some
+integer $a\ge 0$. In particular, if $\lambda$ is a unit, then $c=1$, the MEF
+map is almost everywhere one-to-one and the flow has pure discrete spectrum.
+\end{theorem}
+
+The unit assertion is \cite[Conjecture 4.4]{survey}. The divisibility here
+is the formulation in \cite[p.~4]{bbjs}. We give no upper bound on $a$.
+In the periodic case the hull is a single circle orbit by minimality, so all
+assertions hold. Henceforth assume aperiodicity. The standard MEF results we
+use are stated in \cite[Thm.~4, p.~362]{bar}. In particular $c$ is the Haar
+almost everywhere fibre size and $c=1$ characterizes pure discrete spectrum.
+
+\paragraph{From one trap to one cycle.}
+Here and below the position of a letter in a word is the physical length of
+its strict prefix. Let $\lmin,\lmax$ be the smallest and largest tile lengths. Write $\ch(w,s)$ for the chain of consecutive labelled
+tiles of $w$ starting at $s$. A realized overlap in \cite[Def.~6.1]{draft}
+compares tiles $i,j$ in a substituted word $W$, shifting the second by
+$p_s-p_r$ where $W_r=W_s$ and $p_k$ denotes position $k$. For $r\le s$ take $y=W_{[r,s)}$. The two tiles
+occur in the respective positive strands of the cycle
+\begin{equation}\label{trap}
+ \ch(Wy,0)-\ch(yW,0).
+\end{equation}
+For $r>s$, take $y=W_{[s,r)}$, interchange the two summands in \eqref{trap}
+and start both at $-|y|_\ell$. The concatenations need not be legal.
+
+If the overlap belongs to a child-closed coincidence-free trap, no pair of
+its descendants can be equal. Otherwise the two ancestors at every depth
+up to equality have overlapping interiors, since they contain a common
+rescaled positive-length interval. Their successive overlaps give a path
+inside the trap ending at a coincidence. For an overlap interval of length $b>0$, the
+depth-$k$ tiles of the first strand lying wholly inside the expanded interval
+have total length at least $\lambda^k b-2\lmax$. None cancels, since only
+descendants of the second chosen tile can meet that interior in the other
+strand. The coefficient $\ell^1$ norm after inflation is consequently at least
+$(\lambda^k b-2\lmax)/\lmax$. This is the obstruction in
+\cite[Lemmas 6.4--6.5]{draft}. Proving $o(\lambda^k)$ for these particular
+cycles would suffice. We will rule out even the two free tiles in a proper
+presentation, then transfer the conclusion to the original flow.
+
+\paragraph{Why change the argument?}
+On $\Z^n$ the length map may kill nonzero vectors, so the separated translates
+in \cite[Lemma 9.1]{draft} can occupy the same physical window. Moving to
+the length group restores separation and cyclicity, but the labelled cycle
+module still has rank $n-1$. We will keep all labels, exploit a single
+repeated stack, and use an idempotent on a completed module to isolate the
+directions seen by cohomology. The new argument below is independent of
+the separate Lean development discussed in \cite[Sec.~1]{draft}. It uses
+the ideas of its Secs.~5--9 and proves the versions needed here directly.
+
+\paragraph{Guide to the proof.}
+Lemma~\ref{rose} puts the cohomology into a finite matrix. Lemmas~\ref{m}
+and \ref{generic} identify the multiplicity seen on the line. The geometric
+input to Theorem~\ref{obstruction} is Lemma~\ref{cut}. The first proof of
+that theorem stays close to the original completion argument.
+Section~\ref{finiteproof} gives a second, finite-matrix proof of the
+algebraic step. The unit case can be read independently of the comparison
+with the MEF by using the overlap argument in Section~\ref{consequences}.
+
+\section{A proper return substitution and its cohomology}\label{proper}
+For a matrix $M$ of size $n$ write $\ev_k M=\rk_k M^n$ over a field $k$.
+We may normalize the original lengths in $K$ by the Perron eigenvector
+equation. Scaling all lengths changes time by a constant and preserves the
+claims.
+
+\begin{lemma}\label{rose}
+There is a primitive proper substitution $\tau$ with expansion
+$\beta=\lambda^q$, $q\ge1$, whose natural tiling flow is conjugate to the
+given one. Its incidence matrix $M$, with columns the counts in the
+substituted words, satisfies
+\[
+ \check H^1(\Omega_\sigma;\Q)\simeq
+ \varinjlim(\Q^n,M^t),\qquad
+ \dim_\Q\check H^1(\Omega_\sigma;\Q)=\ev_\Q M .
+\]
+Moreover $\Q(\beta^b)=K$ for every $b\ge1$.
+\end{lemma}
+\begin{proof}
+On legal pairs iterate $ij\mapsto\operatorname{last}(\sigma(i))
+\operatorname{first}(\sigma(j))$. Pick a periodic pair $b_0a_0$ and a
+power $\rho$ fixing the pair in this sense. Thus $\rho(b_0)$ ends
+in $b_0$ and $\rho(a_0)$ begins with $a_0$. A legal pair stays legal
+under the indicated map since the new pair straddles its substituted
+boundary. The words
+$\rho^j(b_0)\mid\rho^j(a_0)$ grow on both sides to a legal fixed tiling
+anchored at this cut. Mark \emph{all} occurrences of $b_0\mid a_0$.
+The words between successive marks form a finite alphabet by uniform
+recurrence. A return block $w$ starts in $a_0$ and ends in $b_0$, allowing a
+one-letter block if the marks overlap. Its image $\rho^j(w)$ splits
+uniquely between the inherited exterior marks at all intervening marks.
+Indeed the two exterior marks persist by the first and last letter
+conditions, and every mark strictly inside is determined by two letters
+in the image itself. This shows that the cut rule commutes with
+concatenation of consecutive return blocks. It works also when $a_0=b_0$.
+
+For large fixed $j$, the common prefix $\rho^j(a_0)$ and suffix
+$\rho^j(b_0)$ contain interior marks. Thus the first and last return
+blocks are independent of $w$. The prefix can also be required to contain
+$b_0 w' a_0$ for every return block $w'$ by primitivity and uniform
+recurrence. This gives a positive proper substitution $\tau$ on return
+blocks. Here proper means that every image begins in the same letter
+and every image ends in the same letter, with the two letters allowed
+to differ. Each block receives its original total length, which is
+multiplied by $\beta=\lambda^q$ under $\tau$, where $\rho^j=\sigma^q$.
+
+Grouping and subdivision are inverse local derivations because marks
+have bounded gaps. The image under grouping of the initial hull is
+compact and minimal, and contains the grouped fixed tiling. The latter is
+$\tau$-fixed and contains every $\tau^k(w)$, since it contains every
+return block and the cut rule commutes with substitution. Thus the
+nonempty $\tau$-hull is contained in the grouped hull, and minimality
+gives equality. The maps preserve translation by the same real times
+and intertwine the chosen inflation power. In particular aperiodicity
+passes to $\tau$. No condition on invertibility of $M$ is used.
+
+For clarity, the approximating graph is the rose with one oriented circle
+of length $\ell_i$ per block, all endpoints identified. The graph map
+traverses $\tau(i)$ at speed $\beta$ on edge $i$. Write this graph map as $F$
+and the inflation homeomorphism on the tiling space as $\Phi$.
+Recognizability \cite[Thm.~1.1]{sol} gives injectivity of inflation
+for this nonperiodic self-similar tiling of finite local complexity.
+Its nonempty compact image is translation invariant because inflation
+scales translation by $\beta$ and $\beta\R=\R$. Minimality gives
+surjectivity, and hence the homeomorphism assertion.
+
+Let $a(T)$ be the position of the origin on its labelled rose edge,
+taking the common vertex at any tile boundary. This map is continuous
+in the tiling topology, including at boundaries because the endpoints
+are identified. We have $a\Phi=Fa$, and hence a continuous address map
+\[
+ T\longmapsto \big(a(T),a(\Phi^{-1}T),a(\Phi^{-2}T),\ldots\big)
+ \quad\text{into }\varprojlim(F).
+\]
+It is onto by compactness. A finite compatible prefix through level $k$
+is realized by choosing a tiling with the last prescribed position and
+inflating $k$ times. The resulting nonempty closed requirements are nested.
+For injectivity, an interior address at level $k\ge1$ determines the
+whole inflated tile in position at level zero. Its left and right
+neighbors have prescribed last and first $(k-1)$-supertiles, respectively,
+by properness. At a level-$k$ vertex these two prescribed supertiles
+alone suffice. In either case the address determines a patch about zero
+of radius at least $\beta^{k-1}\lmin/2$. The radii tend to infinity.
+
+The address map is therefore a homeomorphism. Continuity of \v Cech
+cohomology gives the direct limit in the lemma, since $F$ acts on the
+first homology of the rose by $M$ and on cohomology by $M^t$.
+For any linear endomorphism of an $n$-space, the image stabilizes by
+the $n$th power. On this stable image the map is invertible and the
+kernel of the $n$th power dies in the direct limit. Thus the dimension
+is $\rk_{\Q} M^n$. Compare \cite[Sec.~4]{bar}.
+
+Finally any embedding fixing $\lambda^{qb}$ sends $\lambda$ to a conjugate
+of modulus $\lambda$, necessarily itself. Separability gives the field equality.
+\end{proof}
+
+\section{Labelled chains over the length group}\label{lattice}
+Work with $\tau$ from now on and reuse $\ell$ for the new lengths. Write
+\[
+ L=\sum_i\Z\ell_i\subset K\subset\R,\qquad
+ \pi:\Z^n\longrightarrow L,\quad e_i\longmapsto\ell_i,\qquad
+ Bv=\beta v.
+\]
+Then $\pi M=B\pi$. The rational span of $L$ contains the powers of
+$\beta$ times any one nonzero length, so $L$ is free of rank $d$.
+In a lattice basis, $\lvert\det B\rvert=N^q$. Each $v\ne0$ in $L$ has
+$v,\beta^b v,\ldots,\beta^{b(d-1)}v$ rationally independent for $b\ge1$.
+
+Let $H(v)$ list the nonidentity embeddings of $v$ and use the sup norm,
+with norm zero in degree one. Put $\theta=\max_{\eta\ne\id}|\eta(\beta)|<1$
+(or zero). Then $\|H(Bv)\|\le\theta\|H(v)\|$. If $C_0$ bounds this norm on
+lengths of prefixes of the finitely many first images, a prefix of an
+iterated image has length a sum of powers $\beta^j$ times such digits,
+by repeatedly separating the complete blocks from the last partial block.
+Include full prefixes and the depth-zero words by increasing $C_0$ if
+necessary. More explicitly, a prefix at depth $k+1$ consists of $\tau(u)$
+for a prefix $u$ at depth $k$, followed by a prefix of one first
+image (possibly empty). The conjugate norm is at most $\theta$
+times the preceding bound plus $C_0$. Thus all such prefixes have norm at most $C_*=C_0/(1-\theta)$.
+The set
+\begin{equation}\label{finite}
+ \{v\in L: |v|\le R_0,\ \|H(v)\|\le S_0\}
+\end{equation}
+is finite for finite bounds, because the embedding matrix of a rational
+basis of $K$ is nonsingular. Indeed, applying the inverse matrix bounds
+all $d$ integer coordinates of $v$ in a basis of $L$. In particular, descendants of a fixed finite list
+of tiles have starts of conjugate norm $\le1+C_*$ at all large depths.
+These are the needed substitutes for \cite[Lemma 5.1]{draft}.
+
+Set $R=\Z[L]$, write $x^u x^v=x^{u+v}$ and let $I=\ker(\eps:R\to\Z)$
+be the augmentation ideal. The vertices are $L$. The edge $(i,s)$ is
+$x^s e_i$ from $s$ to $s+\ell_i$ and occupies $[s,s+\ell_i)$.
+Thus $\C=R^n$ with
+\[
+ \partial e_i=x^{\ell_i}-1,\quad \partial\C=I,\qquad
+ \mu(x^s)=x^{\beta s},\qquad
+ \Phi(x^s e_i)=x^{\beta s}\ch(\tau(i),0).
+\]
+The ideal assertion follows from generation of $L$ by the lengths and
+$x^{u+v}-1=(x^u-1)+x^u(x^v-1)$. Inflation is $\mu$-semilinear and
+$\partial\Phi=\mu\partial$. A chain $Z$ is called slow if the sum
+of the absolute values of all coefficients of $\Phi^k Z$ is $o(\beta^k)$. A legal tiling with a vertex translated
+to $0$ has only such edges, and every labelled edge can be placed
+in a legal tiling. Equality of edges means exact equality of both the
+physical start and the label.
+
+Over $\operatorname{Frac}(R)$ the kernel of $\partial$ has dimension $n-1$.
+At augmentation the counts of cycles lie in $\ker\pi$.
+To see this, fix a $\Z$-basis $u_1,\ldots,u_d$ of $L$ and let
+$[w]_L$ denote the integer coordinate column. Set $z_j=x^{u_j}-1$.
+Then $R=\Z[z_1,\ldots,z_d][(1+z_j)^{-1}:1\le j\le d]$ and
+$I=(z_1,\ldots,z_d)$. Modulo $I^2$ the binomial identity gives
+\[
+ x^w-1\equiv\sum_j [w]_{L,j}z_j,\qquad
+ \partial Z\equiv\sum_j [\pi(\eps Z)]_{L,j}z_j.
+\]
+This holds also for negative exponents since $(1+z_j)^{-1}\equiv1-z_j$.
+The $z_j$ give a $\Z$-basis of $I/I^2$ by the truncated polynomial
+description. In fact every integer vector in
+$\ker\pi$ is obtained by subtracting the paths of its positive and
+negative parts with common starting point. This accounts for $n-d$
+possible count directions. Forgetting labels of equal length would
+kill $e_i-e_j$ for $\ell_i=\ell_j$ without any test for eventual equality.
+We instead construct a quotient in which all cancellations have a
+dynamical meaning.
+
+\section{Maximal families and pointwise coincidence}\label{family}
+A lattice tile means a labelled tile starting at an element of $L$.
+A row is the ordered subdivision of one tile under an inflation iterate.
+The depth-$k$ descendants of $(i,s)$ partition
+$\beta^k[s,s+\ell_i)$ by consecutive half-open intervals. This follows
+by induction on $k$, as does the fact that translating the parent by
+$w$ translates every depth-$k$ descendant by $\beta^k w$.
+
+Call a finite set of lattice tiles \emph{free on an open interval} $J$ if $J$ is nonempty, each covers $J$
+and no two have a common depth-$k$ descendant whose interior meets
+$\beta^k J$, for any $k\ge0$. This agrees with the left-endpoint test of
+\cite[Def.~6.3]{draft}, since any open part of a common descendant contains
+a descendant start after sufficient further inflation.
+
+\begin{lemma}\label{m}
+There is a maximum free size $m<\infty$. For a proper substitution it
+equals $c$.
+\end{lemma}
+\begin{proof}
+In a finite free family, inflate deeply and take one tile per row covering
+the expanded midpoint. They are all distinct. Their starts relative to one
+of them have absolute value $\le\lmax$ and conjugate norm $\le2(1+C_*)$
+by the row bound. Equation \eqref{finite} and the finite set of labels
+give a uniform bound. Singletons exist, so the maximum is attained.
+
+Here is a direct comparison with the MEF. By \cite[Thm.~4(2)]{bar}, there
+are $c$ tilings over one point that share no tile pairwise under any
+positive iterate or at depth zero. Choose a point interior to a tile of
+each. Their starts differ by elements of $L$. Indeed, for each pair
+Theorem~4(6) there supplies two tilings retaining the chosen patches
+and having another patch at the same location in common. More explicitly,
+if the chosen starts are $a,a'$ and $u$ is a vertex of the common
+patch, then $a-u,a'-u\in L$ because each difference is measured
+within a single tiling. Hence $a-a'\in L$. This argument uses exact
+regional patch agreement. Translating the chosen
+tiles by the negative of one start gives a free family, so $c\le m$.
+
+For the converse, extend each tile of a family of size $m$ to a legal
+tiling $T_i$. Write $g$ for the MEF map and use an invariant metric on its
+compact group. Tilings having a vertex at $0$ agree on growing central
+intervals after inflation by properness. Consequently their inflated
+images under $g$ become arbitrarily close. Applying this to a tiling
+with an $a$-tile at $0$ and the same tiling shifted to the next vertex
+shows that translation by $\beta^k\ell_a$ tends to the identity on the
+MEF. The same holds for each fixed $u\in L$ in place of $\ell_a$.
+Thus all $g(\Phi^k T_i)$ approach one another, since the chosen starts
+belong to $L$.
+
+Recenter the tuple at $\beta^k t$ for $t\in J$ and take a convergent
+subsequence. Its limit lies over one MEF point, since the same translation
+acts isometrically on the base. Put
+\[
+ F_*=\{u\in L: |u|\le\lmax,\ \|H(u)\|\le 2(1+C_*)\}.
+\]
+In the limit tuple any two tiles of the same label in different rows
+whose interiors overlap have relative start in $F_*\setminus\{0\}$.
+Indeed at any fixed location the corresponding tiles of the approximants
+converge in position and label and still overlap for all large $k$.
+Their parents are the originally chosen tiles because the expanded
+margins tend to infinity. Freeness excludes zero difference, and the
+row bound gives the displayed conjugate bound before recentering,
+which does not change relative starts. Now use finiteness of $F_*$.
+
+The same property is preserved under every simultaneous translation
+and every further limit. An overlapping pair in a limit is approximated
+by overlapping pairs, and $F_*\setminus\{0\}$ is closed. In particular
+all coordinates remain distinct throughout the diagonal orbit closure.
+This compact set projects onto the entire MEF by minimality. Thus every
+fibre has at least $m$ elements.
+\end{proof}
+
+Henceforth a maximal family means one of maximum cardinality $m$.
+Remove $\bigcup_{k\ge0}\beta^{-k}L$, a countable set invariant
+under the lattice translations and both dilations $\beta^{\pm1}$. At
+any remaining point $t$, let $G_t$
+be the set of classes of lattice tiles covering $t$. Two are equivalent
+if at some common depth $k$ the descendants covering $\beta^k t$ agree.
+Equality persists at all later depths, giving transitivity. Translation
+by $u\in L$ induces a bijection $G_t\to G_{t+u}$. Sending a tile to
+its child covering $\beta t$ induces an injection $G_t\to G_{\beta t}$.
+
+\begin{lemma}\label{generic}
+There is a full Lebesgue measure set $D\subset\R$, invariant under
+translations by $L$ and multiplication by $\beta^{\pm1}$, on which
+$|G_t|=m$. In particular all the above injections on $D$ are bijections.
+\end{lemma}
+\begin{proof}
+A maximal family gives at least $m$ classes throughout its window.
+If two classes agreed at an interior point there would be a common
+descendant meeting the expanded window in its interior.
+The same holds on its inflated windows by taking the descendants
+covering the given point. Inflate until the window is longer than a
+fixed positive element of $L$. Its lattice translates cover the line.
+We exclude the countable set of endpoint orbits throughout.
+
+Fix $m+1$ tiles. The set on which they cover a point and represent
+distinct classes is measurable, since finite-depth equality is decided
+on intervals. Suppose it has a density point $t$ in the set. For large
+$k$ the descendants covering $\beta^k t$ have only finitely many
+configurations up to common translation, by the row bound and
+\eqref{finite}. Their common interior $J_k$ contains $\beta^k t$.
+They cannot be free on $J_k$. For each of these configurations
+choose a witnessing depth $r$ and a common descendant $W$ of a pair
+with interval $I_W$ meeting $\beta^r J_k$ in its interior. The length
+\[
+ \eta_{\rm type}=\beta^{-r}\big|\operatorname{int}(I_W)\cap\beta^r J_k\big|
+\]
+is positive and is unchanged by translating the whole configuration.
+There is a common positive lower bound $\eta$ on these finitely many
+chosen lengths. Pulling the interval back to the original level excludes
+length at least $\beta^{-k}\eta$ from the putative density set inside
+$(t-\beta^{-k}\lmax,t+\beta^{-k}\lmax)$. This contradicts Lebesgue
+density. This is the bounded-type matching argument of \cite[Sec.~7]{draft}
+in local form.
+
+There are countably many tuples. Intersect the resulting full measure
+set with its images under the countable group generated by multiplication
+by $\beta$ and the lattice translations, also deleting the endpoint orbits.
+\end{proof}
+
+\paragraph{A measure-free option.}
+Only density and invariance of $D$ are needed in the prime obstruction.
+For each tuple the set of points in its common interior representing
+distinct classes is nowhere dense. In fact every open subinterval
+contains an open interval of coincidence for some pair by maximality.
+The same is true of the closure after allowing the finitely many boundary
+points. Baire's theorem, applied to the countably many translates and
+dilates of these closures and the excluded endpoints, produces a dense
+invariant domain. The full measure version above also gives the connection
+to slow chains.
+
+\paragraph{A module of sections.}
+For $t\in D$ write $\Z[G_t]$ for the free abelian group on the individual
+classes. Let $\sH$ be the group of sections $F(t)\in\Z[G_t]$ vanishing
+above some bound depending on $F$. Use pointwise equality on $D$.
+Translate the argument and classes together, so $(x^u F)(t)$ is the
+transport of $F(t-u)$ by $u$. Inflate by transporting $F(t/\beta)$
+by the descendant bijection. Write $S_u$ for transport of a class by $u$ and $D_1$ for passage
+to its child. The source fibre is implicit. Since
+$S_uS_w=S_{u+w}$ and $D_1S_u=S_{\beta u}D_1$ on representatives,
+these identities descend to classes. This gives an $R$-module with
+$\mu$-semilinear inflation, again denoted by $\Phi$. The section of a
+tile is its class on its interval and zero elsewhere. Extending linearly
+gives
+\[
+ \iota:\C\longrightarrow\sH,\qquad
+ \E=\iota(\C),\qquad \iota\Phi=\Phi\iota.
+\]
+The intertwining follows because precisely one child represents
+the inflated class at any point of the expanded support. The map
+$\iota$ is $R$-linear and elements of $\E$ have bounded support. The same
+section construction works over $\F_p$ by reducing coefficients in each
+fibre.
+
+\begin{lemma}\label{torsion}
+The module $\E$ is finitely generated and torsion-free over $R$.
+The boundary descends to $\E$ and has image $I$. For $k=\Z$ or $\F_p$, each nonzero
+$f\in k[L]$ acts injectively on $k$-valued sections with support
+bounded above.
+\end{lemma}
+\begin{proof}
+Order exponents by their distinct physical values. For a nonzero
+section take a point of its support closer to the supremum than the gap
+between the two largest exponents. At the point translated by the largest
+exponent only that term contributes, and it is nonzero. The monomial
+case is immediate. Also $\E$ is an image of $R^n$. Summing coordinates
+of a tile section gives its interval indicator. For a finite chain the
+indicators give a step function with negative jumps equal to the
+coefficients of $\partial$. If the section is zero the step function
+vanishes on the dense set $D$, so all jumps vanish. This proves
+$\ker\iota\subseteq\ker\partial$, including the signs at each endpoint.
+The descended boundary is $R$-linear and still satisfies
+$\partial\Phi=\mu\partial$ by surjectivity onto $\E$.
+\end{proof}
+
+For each fixed finite chain $Z$, its section at $t$ groups its terms
+over $t$ by eventual descendant equality. At depth $k$ group by equality
+at that depth and sum absolute coefficients after grouping. On $D$ this
+quantity stabilizes pointwise to $\|\iota Z(t)\|_1$ since the list is finite.
+It is bounded by the sum of absolute initial multiplicities times their
+interval indicators. At a fixed depth a group consists of the contributions to one
+actual descendant tile at $\beta^k t$. Thus the absolute coefficient
+of each such tile is integrated over its length divided by $\beta^k$.
+The functions at finite depths are step functions, so the pointwise
+limit is measurable. Dominated convergence gives
+\begin{equation}\label{slow}
+ \lim_{k\to\infty}\beta^{-k}
+   \sum_{a,s}\ell_a\,|(\Phi^k Z)_a(s)|
+       =\int_D\|\iota Z(t)\|_1\,dt .
+\end{equation}
+Thus $\iota Z=0$ implies slowness. The converse holds after deleting from
+$D$ the null exceptional sets for all slow chains and their images
+under the same countable affine group. There are countably many chains.
+We henceforth use this smaller $D$ and the restrictions of the section
+maps to it. The preceding assertions hold there by the same proofs.
+Thus $\ker\iota$ consists precisely of slow chains. The prime argument
+uses only the section identities and does not need \eqref{slow}.
+Labels stay separate until actual descendants coincide.
+
+\section{A repeated stack and the half-line section}\label{halfl}
+The following construction replaces the long-loop area estimate. On $D$ put
+\[
+ \mathbf u(t)=\sum_{\gamma\in G_t}[\gamma],\qquad
+ A(t)=\mathbf 1_{t<0}\,\mathbf u(t).
+\]
+Here $\mathbf u$ is an assignment on the full line. Only its
+half-line restriction $A$ is required to lie in $\sH$. The assignment
+$\mathbf u$ is translation invariant with our transport
+convention, and $\Phi A=A$. Even when $p\mid m$, the reduction of
+$\mathbf u(t)$ is nonzero because the summands are distinct basis elements.
+
+\begin{lemma}[Correction at a cut]\label{cut}
+There exist $v>0$ in $L$, an integer $b\ge1$, a section $X$ equal to $A$
+outside a bounded interval, and a polynomial $h\in R$ with $\eps h=m$,
+such that, writing $g=x^v-1$ and $T=\Phi^b$,
+\begin{equation}\label{cutrel}
+ Y=gX\in\E,\qquad \partial Y=g h,\qquad TX-X\in\E .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start with a maximal free family and inflate its rows. At a cut in the
+expanded window take in each row the unique tile whose half-open interval
+contains the cut, using the tile on the right at a vertex. Call the
+unordered list the stack. At successive starts of one fixed row, record
+the stack after translating the cut to $0$. Record both labels and relative starts.
+There are only finitely many possible records for all sufficiently large depths, by
+\eqref{finite} and the row bound. The number of available starts in the
+interior grows without bound. Choose two equal records and translate
+the first cut to $0$. The cuts are now $0,v$ with $v\in L$ positive.
+At any cut inside the open window these right-hand tiles are distinct
+even if the cut is an endpoint of some rows. A shared tile there would
+occupy an open interval immediately to the right in the window.
+There is a common open window containing $[0,v]$ and the stacks at the
+two cuts are translates by $v$.
+
+Upon further inflation the right stack at $0$ evolves deterministically,
+by taking the children covering $0$. Its starts remain bounded in
+physical and conjugate coordinates by the row bound applied after the
+translation. Its forward orbit is therefore eventually periodic. The
+other stack follows by the corresponding inflated translation.
+Advance to the periodic part, relabel the expanded separation $v$, and
+choose a period $b$. The stack $S_0$ at $0$ now returns to itself under
+the depth-$b$ rule. Both cuts concern concrete tiles, so neither has
+to belong to $D$.
+
+Write $s_C$ for the start of $C\in S_0$. Put
+\[
+ h=\sum_{C\in S_0}x^{s_C},\qquad
+ P=\sum_{C\in S_0}\mathbf 1_{[s_C,0)}\,\iota(C),\qquad X=A-P.
+\]
+Here $\iota(C)$ denotes the section of the single edge. The partial tile
+is empty when $s_C=0$. For $C\in S_0$ let $C'$ be its depth-$b$ descendant
+covering $0$ on the right. Let $\mathcal L_C$ consist of those
+depth-$b$ descendants whose right endpoints are at most $0$.
+Then we have the following equality of sections on $D$,
+\[
+ T\big(\mathbf 1_{[s_C,0)}\iota(C)\big)
+ =\sum_{W\in\mathcal L_C}\iota(W)
+       +\mathbf 1_{[s_{C'},0)}\iota(C').
+\]
+Indeed these pieces partition $[\beta^b s_C,0)$ and the labels are
+transported by the descendant maps. The map $C\mapsto C'$ permutes
+$S_0$ by the choice of $b$ and the distinctness just proved. The last
+terms sum to $P$. Consequently $TP-P\in\E$ and $TX-X\in\E$.
+
+In each row take all whole tiles from the start of the tile covering
+$0$ up to, but excluding, the tile covering $v$. If their starts are $s,t$, respectively, then
+$s\le t$, $s\le0<v$ and $t\le v$. Pointwise,
+\begin{equation}\label{indicator}
+ \mathbf 1_{[s,t)}+\mathbf 1_{[t,v)}
+   =\mathbf 1_{[s,0)}+\mathbf 1_{[0,v)} .
+\end{equation}
+This works also when $t<0$ or $s=t$. In the latter case the row
+contributes no whole tile. Multiply this identity by the section
+of the given row and sum over the rows. The resulting sum of whole
+chains has section
+\[
+ \mathbf 1_{[0,v)}\mathbf u+P-x^vP=(x^v-1)(A-P).
+\]
+Indeed the rows realize all $m$ classes between the cuts, and the
+endpoint corrections use the two translated stacks. This calculation
+allows a permutation of the rows between the cuts.
+In particular no maximality assertion is used to the left of $0$,
+where the partial pieces can extend outside the common window. Telescoping the
+boundary gives $x^v h-h$ because the multisets of starts agree after
+translation. This proves \eqref{cutrel}.
+\end{proof}
+
+Write $\nu=\mu^b$. For $i\ge0$ put $v_i=\beta^{bi}v$ and
+$g_i=\nu^i(g)=x^{v_i}-1$. The correction in Lemma~\ref{cut} implies
+\[
+ B_i=T^iX-X\in\E,\qquad
+ Y_i=g_i X=T^iY-g_iB_i\in\E,\qquad
+ g_iY_j=g_jY_i .
+\]
+In detail, $B_i=\sum_{j=0}^{i-1}T^j(TX-X)$ is in $\E$.
+Semilinearity gives $T^iY=g_i(X+B_i)$. Commutativity gives the last
+relation first in $\sH$, hence in its submodule $\E$. Taking boundaries
+in $g Y_i=g_i Y$ gives $g\partial Y_i=g_i g h$. Since $R$ is a domain
+and $v\ne0$, this gives $\partial Y_i=g_i h$. None of these identities
+uses a boundary of a partial tile or of the half-line.
+
+\paragraph{What the first moments detect.}
+Choose whole-chain lifts $U_i\in\C$ of $Y_i$ and let $a_i=\eps U_i$.
+The linear term of $\partial U_i=g_i h$ at augmentation gives
+\begin{equation}\label{counts}
+ \pi a_i=m v_i\quad\text{in }L .
+\end{equation}
+For $1\le i<d$ the cycles $g U_i-g_i U_0$ are slow and have zero
+augmentation. Their physical first moments, obtained by differentiating
+$x^u\mapsto e^{tu}$ at $t=0$, are $v a_i-v_i a_0$. Write $[u]_L$ for
+the column of $u$ in a fixed lattice basis and $\pi_{\R}$ for the
+matrix of $\pi$ extended to real vector spaces. The projected moments
+are
+\[
+ m\big(v[v_i]_L-v_i[v]_L\big).
+\]
+These are independent since $[v]_L,\dots,[v_{d-1}]_L$ are a basis
+over $\R$. They span the $(d-1)$-dimensional kernel of physical length
+on $L\otimes\R$. They do not by themselves supply $n-1$ independent
+moments. The count vectors in \eqref{counts} will give exactly the rank
+needed in either proof of the prime obstruction.
+
+\section{The prime obstruction}\label{prime}
+The argument in this section needs no assumption on rational cohomology.
+
+\begin{theorem}\label{obstruction}
+Let $\tau$ be primitive, proper, aperiodic and Pisot of expansion $\beta$
+of degree $d$, with incidence matrix $M$ and maximal free size $m$. For
+each prime $p$,
+\[
+  p\mid m,\quad p\nmid |\Norm_{K/\Q}(\beta)|
+   \quad\Longrightarrow\quad \ev_{\F_p}M\ge d+1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $p\nmid|\Norm_{K/\Q}(\beta)|$. Suppose $\ev_{\F_p}M\le d$.
+Let $\mm=(p,I)$ and complete at $\mm$. In a basis $u_1,\ldots,u_d$ of $L$
+the completed ring is the local domain
+\[
+ S=\widehat{R_{\mm}}\simeq\Z_p[[z_1,\dots,z_d]],
+       \qquad z_j=x^{u_j}-1 .
+\]
+Indeed, $R/\mm^r$ has the presentation
+$\Z[z_1,\ldots,z_d]/(p,z_1,\ldots,z_d)^r$ since $1+z_i$ is
+already a unit there. Its unique maximal ideal is the image of $\mm$,
+so localization at $\mm$ does not change the quotient. Taking the inverse
+limit gives the stated description of $S$. The ring $R$ is Noetherian
+by its localized polynomial presentation. For a finitely generated
+$R$-module $F$ put $\widehat F=S\otimes_R F$. We have
+$\widehat F=\varprojlim_r F/\mm^r F$, so $\widehat F$ is compact and
+metrizable since the quotients are finite. Completion is flat over $R$
+and faithfully flat over $R_{\mm}$ \cite[Lemmas 10.97.1--3]{stacks}.
+In particular $\widehat\E$ is torsion-free over $S$. Indeed $\E$
+embeds in a finite free $R$-module by taking coordinates over
+$\operatorname{Frac}(R)$ and clearing denominators on generators.
+Flatness preserves this embedding. The map $\iota$ extends to a surjection
+$\widehat\iota:\widehat\C\to\widehat\E$.
+
+\medskip\noindent\textbf{Step 1. A linear projection.}
+On each $R/\mm^r$ the map $\nu$ is a permutation. To see this, the
+group of units congruent to $1$ modulo $\mm$ is a finite $p$-group
+by its filtration by $1+\mm^j$. Hence the monomials factor through
+$L/p^a L$ for some $a$, on which $B^b$ is invertible since its determinant
+is prime to $p$. Every monomial is therefore hit, proving surjectivity.
+It follows that $\nu^{j!}$ tends to the identity on $S$.
+
+On each finite quotient by $\mm^r$ of $\C$ and $\E$, $T$ induces an
+additive endomorphism since $\nu(\mm)\subseteq\mm$. Its factorial powers
+stabilize at an idempotent. Indeed the images stabilize and on the
+stable image the map is a permutation. Once the exponent exceeds
+the stabilization time, exponents differing by its permutation order
+give the same endomorphism. The factorials are eventually multiples
+of that order, and the stabilized map is the identity on the stable
+image. Reduction from one level to another commutes with every power,
+so these idempotents are compatible. The limits on the two
+completions give compatible idempotents denoted by
+\[
+ Q=\lim_{j\to\infty}T^{j!},\qquad
+ Q\widehat\iota=\widehat\iota Q,\qquad \partial Q=\partial .
+\]
+For $a\in S$ and a completed vector $w$, work modulo any $\mm^r$.
+There $\nu^{j!}(a)=a$ for large $j$, and $T^{j!}(aw)=aT^{j!}w$.
+Thus $Q$ is $S$-linear. Similarly $\partial T^{j!}=\nu^{j!}\partial$
+gives the boundary identity on passage to the limit.
+On the free module $\widehat\C=S^n$ its image is a direct summand,
+free since $S$ is local. Its rank is the rank of the reduction of the
+idempotent modulo $\mm$, namely the stable rank of $M^b$ modulo $p$.
+Indeed $\Phi$ reduces to $M$ since all monomials reduce to $1$.
+The splitting by $Q$ survives reduction, and the images of $(M^b)^i$
+stabilize at the same space as those of $M^i$. Thus the projected rank
+is $\ev_{\F_p}M\le d$.
+
+\medskip\noindent\textbf{Step 2. Boundary is injective on $Q\widehat\E$.}
+The $d$ columns $Q U_i$, $0\le i<d$, are independent over
+$\operatorname{Frac}(S)$. In fact their boundaries are $g_i h$.
+Modulo $(z_1,\ldots,z_d)^2$, the linear coefficients of the boundary
+of a column are $\pi$ applied to its constant column, now over $\Z_p$.
+For these columns the coefficients are $m[v_i]_L$. They are
+independent over $\Q_p$ by \eqref{counts} and the field-degree argument.
+Thus a $d$-row minor of the constant columns is nonzero, and the
+corresponding minor over $S$ is nonzero. This test is in characteristic
+zero even if $p\mid m$.
+
+Consequently the $Q U_i$ span the projected free module over the
+fraction field. Their images $QY_i$ satisfy $g_i QY_j=g_j QY_i$ by
+linearity. Thus $Q\widehat\E$ has rank at most one. Its boundary is
+nonzero since $\partial QY=gh\ne0$. Over the fraction field a nonzero map out of a space of dimension
+one is injective. Its kernel over $S$ is consequently torsion, hence
+zero by torsion-freeness. We obtain
+\begin{equation}\label{inj}
+ \partial:Q\widehat\E\longrightarrow IS
+ \quad\text{is an isomorphism}.
+\end{equation}
+Surjectivity follows from $\partial Q=\partial$. This is the replacement
+for the full-rank division argument in \cite[Sec.~9]{draft}. It concerns
+only the image of the projection.
+
+\medskip\noindent\textbf{Step 3. Divisibility of a finite chain.}
+Choose $y,z\in\E$ with $\partial y=h-m$ and $\partial z=g$, possible
+because both right sides lie in $I$. By \eqref{inj},
+\begin{equation}\label{QY}
+ QY=gQy+mQz .
+\end{equation}
+We must relate $Y$ itself to this expression. In the finite-chain
+module, for every $i$,
+\begin{equation}\label{tel}
+ gT^iY=g_i Y+g g_i B_i .
+\end{equation}
+Indeed $T^iY=g_i(X+B_i)$ as sections. Along $i=j!$ choose a
+subsequence for which $B_i$ converges in the compact $\widehat\E$ to
+some $B_\infty$. Since $g_i\to g$, \eqref{tel} gives
+$gQY=gY+g^2B_\infty$. Cancel $g$ in the torsion-free completed module.
+Together with \eqref{QY} this gives
+\begin{equation}\label{divide}
+ Y=g(Qy-B_\infty)+mQz\quad\text{in }\widehat\E .
+\end{equation}
+In particular, we have taken limits only of elements of finitely generated modules.
+The half-line section $X$ was never regarded as an element of the
+completion.
+
+\medskip\noindent\textbf{Step 4. The tail contradiction.}
+If $p\mid m$, \eqref{divide} gives $Y\in(g,p)\widehat\E$.
+Faithful flatness over $R_{\mm}$, applied to the class of $Y$ in
+$(\E/(g,p)\E)_{\mm}$, gives $Y\in(g,p)\E_{\mm}$.
+Equivalently the image of the class of $Y$ under base change to
+$S$ is zero, and faithful flatness detects vanishing of that class.
+The annihilator of the class in $\E/(g,p)\E$ therefore meets
+$R\setminus\mm$. Clearing denominators produces $f\in R\setminus\mm$ and $C,C'\in\E$
+with
+\[
+ fY=gC+pC',\qquad \eps(f)\not\equiv0\pmod p.
+\]
+Reduce this equality of actual sections coefficientwise modulo $p$.
+Using $Y=gX$ gives $g(fX-C)=0$ over $\F_p$. Since $v>0$,
+$g=x^v-1$ is still nonzero. Lemma~\ref{torsion} gives $fX=C$ modulo
+$p$. Equivalently, a $v$-periodic section with support bounded above
+must vanish. But far enough to the left, $C$ vanishes and
+$fX(t)=\eps(f)\mathbf u(t)$ is nonzero modulo $p$ at every $t\in D$.
+This is the contradiction. No equality of integral and modular
+coincidence kernels is required.
+\end{proof}
+
+\section{Consequences for the flow and for cohomology}\label{consequences}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In the proper presentation, Lemma~\ref{rose} gives $\ev_\Q M=d$.
+For every $p$ the rank of $M^n$ modulo $p$ is at most its rational
+rank, by the minor criterion. Lemma~\ref{m} and
+Theorem~\ref{obstruction} imply that every prime dividing $c=m$ divides
+$|\Norm_{K/\Q}(\beta)|=N^q$. This is equivalent to $c\mid N^a$ for
+some $a$. The conjugacy in Lemma~\ref{rose} identifies the MEFs and
+their fibre sizes. For a unit, $m=1$. Apply \cite[Thm.~4(1),(5)]{bar}.
+\end{proof}
+
+\paragraph{A second check of the spectral conclusion.}
+This check needs no identification of $m$ with $c$. When $m=1$ every
+$G_t$ on $D$ is a singleton. Every cycle has zero signed interval
+indicator because all its jumps vanish and it has bounded support.
+Its section is therefore zero. By \eqref{slow} every labelled cycle
+over the proper length group is slow. In particular \eqref{trap} rules
+out every realized trap there. Alternatively, two lattice tiles with
+any open overlap must have coincident descendants by the definition
+of $m$. Realized overlaps are among these since all return displacements
+belong to $L$.
+
+For completeness, each realized offset is a signed sum of four prefix
+lengths in a substituted word and is bounded physically by $\lmax$.
+Its conjugate norm is at most $4C_*$, so \eqref{finite} gives finitely
+many offsets. Children remain realized by substituting the witnessing
+word, taking the first letters at the two equal-letter positions.
+As coincidence persists, taking the maximum of the finitely many
+depths of first coincidence and $1$ gives one common positive depth. All realized
+overlaps occur in the fixed tiling, by repetitivity, and conversely
+the finitely many tiles witnessing an overlap in that tiling are
+contained in one legal patch. The same prefix bound implies that the difference of two return
+vectors has conjugate norm $\le4C_*$. Distinct such differences are
+uniformly separated by applying \eqref{finite} to their differences
+with norm bound $8C_*$. Return vectors are relatively dense by
+repetitivity. This proves the Meyer hypothesis for the return vectors.
+For the full vertex set, differences of two vertices have conjugate
+norm $\le 2C_*$, so the identical separation argument applies. The overlap coincidence
+criterion \cite[Thm.~5.6]{survey} now gives pure discrete spectrum,
+which passes through the translation conjugacy. In the initial
+presentation apply the same Meyer argument and the converse criterion
+to a legal fixed tiling for a power, as constructed in Lemma~\ref{rose}.
+Coincidences at multiples of that power's exponent suffice to exclude
+realized traps there as well. No assertion about every illegal word in
+the initial alphabet is needed.
+
+\begin{cor}[A legal extra class]\label{class}
+Suppose $p\mid c$ and $p\nmid N$. Then a return-block counting cochain,
+read on legal patches of the initial tiling, represents a rational
+cohomology class independent of the $d$ length-coordinate classes.
+\end{cor}
+\begin{proof}
+In the proper presentation let $V=M^n\Q^n$. By
+Theorem~\ref{obstruction}, $\dim V\ge d+1$. Moreover $\pi(V)=K$ over
+$\Q$ since $\pi M=B\pi$ and $B$ is invertible over $\Q$.
+Choose a nonzero $w\in V\cap\ker\pi$, scaled to be integral, and any
+$j$ with $w_j\ne0$. Both choices require only rational row reduction. Assign one to the first tile of a return block of
+type $j$ and zero elsewhere. The bounded marking rule makes this a
+pattern-equivariant integral cochain. Summing within each block gives
+the rose cochain $e_j^*$. Explicitly, subdivide each petal at its
+original tile boundaries. The cochain taking value one on the first
+subedge of petal $j$ and zero elsewhere integrates to $\delta_{ij}$ on
+petal $i$. Pulling it back by the level-zero address map reads exactly
+the indicated rule. Two assignments with the same sum in every block
+differ by the coboundary of the within-block running sum of their
+difference, reset to zero at every mark. This vertex function is itself
+pattern-equivariant by bounded gaps.
+
+In the direct limit the length classes are the rows $f\pi$ for
+$f\in\operatorname{Hom}_\Q(K,\Q)$, a $d$-space since $\pi M^k$ is
+onto over $\Q$ for every $k$. They agree with the original length
+coordinates by addition within each return block. Over $\mathbb C$ they
+span the classes obtained from the distinct embeddings of $K$. At
+every stage $k$ the row $(e_j^*-f\pi)M^k$ pairs with
+$(M|_V)^{-k}w$ to give $w_j\ne0$. On the rose all cellular
+one-coboundaries vanish. Hence the difference survives every stage
+and is nonzero in the direct limit, proving independence.
+\end{proof}
+
+Barge's argument \cite[Thm.~17, Lemma~20 and Thm.~22]{bar} uses the
+two possible orderings of a pair after a preliminary quotient. A
+fixed-point-free involution gives blocks $U,V$ with symmetric and
+antisymmetric matrices $U+V,U-V$, equal modulo two. For coincidence rank two and odd norm his bound is $2d-1$.
+It is larger than $d+1$ when $d\ge3$ and equal to it when $d=2$.
+Degree one is treated separately in \cite[Thms.~2 and 6]{bbjs}. In a
+larger fibre there is no canonical single partner for a given point.
+Here the invariant sum of all classes replaces the involution, and
+the calculation in \eqref{divide} works one prime at a time.
+
+\section{Two checks and the role of the norm}
+
+\paragraph{A redundant Fibonacci presentation.}
+Let $a\mapsto ab,\ b\mapsto a$ and $\varphi=(1+\sqrt5)/2$.
+Mark each tile by its right neighbor, giving $A=aa$, $B=ab$,
+$C=ba$. Reading the consecutive pairs beginning in the image of the
+first letter gives
+\[
+ A\mapsto BC,\quad B\mapsto BC,\quad C\mapsto A,\qquad
+ M=\begin{pmatrix}0&0&1\\1&1&0\\1&1&0\end{pmatrix},\qquad
+ \pi=\begin{pmatrix}1&1&0\\0&0&1\end{pmatrix}
+\]
+in the basis $(\varphi,1)$. The conjugacy reads the first letter and
+its inverse restores the neighbor. Here
+$\chi_M(t)=t(t^2-t-1)$ and $\ker\pi=\Z(e_A-e_B)$.
+Writing $x=x^1$ and $y=x^\varphi$, the boundary row is
+$(y-1,y-1,x-1)$. Its kernel over $\Z[x^{\pm1},y^{\pm1}]$ has basis
+\[
+ e_A-e_B,\qquad (x-1)e_B-(y-1)e_C .
+\]
+Indeed $x-1$ and $y-1$ are coprime in this unique factorization domain.
+The first generator has zero first moment and is killed by one inflation.
+The second projects under forgetting the collar to the negative of the
+$ab,ba$ commutator. The images of $ab$ and $ba$ have a common prefix followed by
+$ab$ and $ba$ in some order at every depth. The induction step follows
+from $ab\mapsto aba$ and $ba\mapsto aab$. Adding the right collar can
+lose at most the last letter of the common prefix. Hence at most three
+terms on each side remain after cancellation, proving slowness.
+Only one projected moment direction is available although the cycle
+module has rank two. The eventual matrix rank is two at every prime
+since the induced Fibonacci matrix has determinant $-1$.
+
+\paragraph{The non-unit three-sheet example.}
+In \cite[Sec.~5, Example 1, Eq.~(2)]{bbjs}, the length-nine base words are
+$ABABAAABA$ and $BAAABAABA$. There are three lifts per letter.
+For reproducibility, in input order $a_1,a_2,a_3,b_1,b_2,b_3$ the
+sheet indices in the nine successive columns are
+\[
+\begin{array}{ccc}
+ 122131331 & 213313122 & 331222213\\
+ 131331331 & 222213122 & 313122213 .
+\end{array}
+\]
+At each column the indices of the three lifts of either input letter
+are a permutation. The last column sends both $a_i$ and $b_i$ to $a_i$.
+Thus over a unit cell the three $a_i$ are always distinct, and each
+$b_i$ merges with some $a_j$ as soon as the digit selecting the last
+column occurs. More explicitly, before that digit each of the two
+triples is still a permutation of all indices above a single base letter.
+The set of points avoiding the last column for $k$ levels has relative
+measure $(8/9)^k$. Hence the generic number of classes is three.
+The six-letter presentation has characteristic polynomial
+$t^3(t-9)(t-1)^2$ and is not proper. Its rational first cohomology
+has dimension one, as computed by the transition graph in \cite{bbjs}.
+
+Take unit lengths and $x=x^1$. Here the endpoint correction is empty,
+and $Y=(x-1)A$ is represented on the unit cell by $\sum_i e_{a_i}$.
+Each inflated column represents all three classes on a full measure
+set, so in the section quotient (with the null sets removed as above)
+\[
+ \Phi Y=(1+x+\cdots+x^8)Y,\qquad \partial Y=3(x-1).
+\]
+In characteristic three this gives
+\[
+ \Phi^k Y=(x-1)^{9^k-1}Y,\qquad
+ \mu^k(x-1)=(x-1)^{9^k}.
+\]
+Although $Y$ is nonzero modulo three as a section, the coefficient in
+the second identity tends to zero in the augmentation topology.
+Already on $\F_3[x^{\pm1}]/(x-1)^2$ the map kills $x-1$. Step 1
+of Theorem~\ref{obstruction} fails, and in \eqref{tel} one cannot
+recover the fixed nonzero factor $g$ by factorial iteration.
+The finite proof fails at the same place arithmetically. The matrix
+$H$ of Lemma~\ref{filtered} is zero, and $o(\mu(x-1))>o(x-1)$ for
+$\mm=(3,x-1)$. Passing to a proper return presentation retains a degree-one
+multiplier $9^q$, still singular modulo three. This failure is independent of the extra eigenvalues in the six-letter presentation.
+
+\paragraph{Scope and provenance.}
+The proof uses the norm condition on the action on $L$, so singular
+incidence matrices are allowed. The literature checked for this draft
+included the homological formulation in \cite{survey}, exact regularity
+and the degree-one result \cite{bbjs}, and the rank-two obstruction
+\cite{bar}. I did not locate an earlier general proof in that search.
+This is a proposed proof for mathematical review.
+The scope of the accompanying Lean checks is specified in
+Section~\ref{lean}. The supplied exposition \cite{draft} describes
+a separate development for irreducible characteristic polynomials.
+No claim about that development is needed here.
+
+\clearpage
+\section{A second proof by finite matrix products}\label{finiteproof}
+
+We reprove the implication in Theorem~\ref{obstruction} directly over
+$R=\Z[L]$. This proof shares the geometric construction and the last
+tail argument with the first. It avoids completion, compactness of
+completed modules and passage to a limiting projection. Its main estimate
+is quantitative in the number of matrix factors.
+
+Retain $\mm=(p,I)$, $p\nmid\det B$, $T=\Phi^b$, $\nu=\mu^b$,
+$g=x^v-1$, $h$, $U_i$ and $Y_i=\iota U_i=g_i X$ from
+Sections~\ref{halfl}--\ref{prime}. Let $\Pi$ denote the constant
+$d\times n$ integer matrix of $\pi$ in the chosen basis of $L$,
+also viewed as a matrix over $R$. It is surjective over $\Z$ and
+hence over every residue field. Take an $R$-linear injection
+$\rho:\E\to R^l$ as in the first proof, obtained by clearing a finite
+list of denominators. We only use linearity of $\rho$. In particular,
+we need no compatibility of $\rho$ with inflation.
+
+\subsection{A product estimate}
+
+\begin{lemma}\label{filtered}
+Assume $\ev_{\F_p}M\le d$. Write $\alpha=\nu^n$ and
+$T^n(w)=D_0\alpha(w)$ on $\C$, applying the ring map entrywise.
+For $k\ge1$ put
+\[
+ P_k=D_0\,\alpha(D_0)\cdots\alpha^{k-1}(D_0).
+\]
+If $w$ belongs to the $R$-column space of $P_k$ and $\Pi w=0$ in
+$R^d$, then $w\in\mm^k R^n$.
+\end{lemma}
+
+\begin{proof}
+Bars denote reduction modulo $\mm$. All factors reduce to the same
+matrix $D_*=\overline M^{bn}$ since $\alpha$ induces the identity on
+$R/\mm=\F_p$. Put $H=\overline B^{bn}$. Then
+\[
+ \overline\Pi D_*=H\overline\Pi,\qquad H\in\mathrm{GL}_d(\F_p).
+\]
+The right side has rank $d$, and $D_*$ has rank at most $d$ by
+hypothesis. Thus $\ker D_*=\ker\overline\Pi$ by inclusion and dimension.
+In particular $D_*=J\overline\Pi$ for a matrix $J$ over $\F_p$.
+
+Number the factors in the order in which they act on columns, putting
+$A_i=\alpha^{k-1-i}(D_0)$ for $0\le i<k$. Define
+\[
+ O_k=\Pi,\qquad O_i=O_{i+1}A_i,\qquad
+ \overline O_i=H^{k-i}\overline\Pi .
+\]
+Choose a matrix $L_i$ over $R$ lifting $JH^{-(k-i)}$.
+Then $A_i=L_i O_i+E_i$ where every entry of $E_i$ lies in $\mm$.
+Write $w=P_k x_0$ and $x_{i+1}=A_i x_i$. Then $x_k=w$.
+Since $O_i x_i=O_{i+1}x_{i+1}=\Pi w=0$ by backward induction,
+each step satisfies $x_{i+1}=E_i x_i$. Forward induction gives
+$x_i\in\mm^i R^n$, as claimed.
+\end{proof}
+
+The hypothesis $\Pi w=0$ in this lemma is exact. Knowing only
+$\partial w=0$ usually gives $\Pi\eps w=0$, which would be
+insufficient. The next argument constructs the exact zero by an
+adjugate identity.
+
+\subsection{Uniform control of scalar division}
+
+For $f\ne0$ in $R$ let $o(f)$ be the largest $a$ with $f\in\mm^a$.
+Set $o(0)=+\infty$. We will use
+\begin{equation}\label{order}
+ o(f_1f_2)=o(f_1)+o(f_2),\qquad
+ o(\nu f)=o(f),\qquad
+ o(f)\le v_p(\eps f)\quad\text{if }\eps f\ne0 .
+\end{equation}
+Here $v_p$ is the exponent of $p$ in a nonzero integer.
+For a polynomial $\sum_{\gamma}c_\gamma z^\gamma$ the order is
+$\min_{c_\gamma\ne0}(v_p(c_\gamma)+|\gamma|)$ by the monomial
+generators of $(p,z_1,\ldots,z_d)^a$. Its initial form is the sum, over
+the minimizing terms, of
+\[
+ \overline{c_\gamma/p^{v_p(c_\gamma)}}\,
+ P^{v_p(c_\gamma)} Z^\gamma
+ \quad\text{in }\F_p[P,Z_1,\ldots,Z_d].
+\]
+Initial forms multiply, since the product of the two nonzero lowest
+homogeneous parts in this polynomial ring cannot vanish. Localizing by
+the $1+z_j$ does not change the calculation. Each has initial form $1$,
+and these factors are already invertible modulo every $\mm^a$.
+This proves the first identity and finiteness of the order. The map
+$\nu$ fixes $P$ on initial forms and sends $Z_j$ to
+$\sum_i(\overline B^b)_{ij} Z_i$, an invertible change of variables.
+This proves the second identity. Applying $\eps$ to $\mm^a$ gives
+$p^a\Z$, which proves the inequality.
+
+\begin{prop}\label{quant}
+Assume $\ev_{\F_p}M\le d$. There is an integer $C\ge0$ such that,
+for every $k>C$ and every $Z\in\C$ with $\partial Z=0$,
+\begin{equation}\label{bound}
+   \rho\iota(T^{nk}Z)\in\mm^{k-C}R^l .
+\end{equation}
+\end{prop}
+\begin{proof}
+Set $r=nk$ and form the matrices
+\[
+ V_r=[T^r U_0\ \cdots\ T^r U_{d-1}],\qquad
+ A_r'=\Pi V_r,\qquad \Delta_r=\det A_r' .
+\]
+All columns of $V_r$ and $T^r Z$ lie in the column space of $P_k$
+because $T^{nk}=P_k\alpha^k$ as semilinear maps. With
+$q_r=\operatorname{adj}(A_r')\Pi T^r Z$, the vector
+\[
+ w_r=\Delta_r T^r Z-V_r q_r
+\]
+belongs to that same space and satisfies $\Pi w_r=0$ exactly.
+Lemma~\ref{filtered} yields $w_r\in\mm^k\C$.
+
+The determinant has bounded order even when $p\mid m$. Indeed
+$\eps(T^r U_i)=M^{br}\eps U_i$. Equation~\eqref{counts} gives
+\[
+ \eps(\Delta_r)=
+      m^d (\det B)^{br}\det\big[[v_0]_L\ \cdots\ [v_{d-1}]_L\big].
+\]
+This is nonzero, and its $p$-valuation $a$ is independent of $r$
+since $p\nmid\det B$. Thus $o(\Delta_r)\le a$.
+
+To eliminate $V_r q_r$, use the following $R$-linear map on $\C$,
+\[
+ F_r(W)=\nu^r(gh)\,\iota(W)-(\partial W)\,T^rY
+ \quad\in\E.
+\]
+It kills each $T^r U_i$. In fact
+$gY_i=g_iY$ implies
+$\nu^r(g)T^rY_i=\nu^r(g_i)T^rY$, while
+$\partial T^r U_i=\nu^r(g_i h)$. Since $T^rZ$ is closed, it follows that
+\[
+ \rho F_r(w_r)=\Delta_r\nu^r(gh)\,\rho\iota(T^r Z)\in\mm^k R^l .
+\]
+Apply \eqref{order} coordinatewise with $C=a+o(gh)$. Both $g$ and
+$h$ are nonzero, so this is a finite constant. This proves \eqref{bound}.
+\end{proof}
+
+\subsection{Descent at finite precision}
+
+\begin{proof}[Second proof of Theorem~\ref{obstruction}]
+Suppose $p\mid m$ and $\ev_{\F_p}M\le d$. Choose $y_0,z_0\in\C$
+with $\partial y_0=h-m$ and $\partial z_0=g$. Then
+$Z=U_0-g y_0-m z_0$ is closed. Set $y=\iota y_0$ and $z=\iota z_0$.
+For any prescribed $s\ge1$, choose $k\ge s+C$ such that
+$B^{bnk}$ is the identity modulo $p^s$. Arbitrarily large choices
+exist because the reduction of $B$ is in the finite group
+$\mathrm{GL}_d(\Z/p^s\Z)$. With $r=nk$ we have $g_r-g\in\mm^s$.
+Indeed $\beta^{br}v-v\in p^s L$ and
+$x^{p^s u}-1\in\mm^{s+1}$ for $u\in L$ by induction using
+$(1+w)^p-1\in\mm^{j+1}$ for $w\in\mm^j$, $j\ge1$.
+
+As $T^rY=g_r(X+B_r)$, multiplication by $g$ gives the exact identity
+\[
+ g\,\iota(T^r Z)=g_rY+g g_r(B_r-T^r y)-m g T^r z .
+\]
+By \eqref{bound}, applying $\rho$ gives a left side in $\mm^s R^l$.
+On the right replace $g_r$ by $g$ modulo $\mm^s$ and use $p\mid m$.
+This proves for \emph{each} $s$ the membership
+\begin{equation}\label{approx}
+ \rho(gY)\in H_0+\mm^s R^l,\qquad
+ H_0=\rho\big(g(g,p)\E\big).
+\end{equation}
+The submodule $H_0$ and the element $\rho(gY)$ are independent of $s$.
+It is important that the error in \eqref{approx} is measured in the
+ambient free module. No equality between an induced filtration on
+$\rho(\E)$ and its intrinsic filtration is needed.
+
+Localize at $\mm$ and apply Krull's intersection theorem
+\cite[Lemma 10.51.4]{stacks} to the finite $R_\mm$-module
+$(R^l/H_0)_\mm$. The image of $\rho(gY)$ lies in every power of the
+maximal ideal times this module, so it is zero there. Clearing
+denominators gives $f\notin\mm$ with $f\rho(gY)\in H_0$.
+Injectivity of $\rho$ and cancellation of $g$ in $\E$ yield
+\[
+ fY=gC_1+pC_2,\qquad C_1,C_2\in\E,\qquad p\nmid\eps f .
+\]
+
+Here is a finite version of the last contradiction. Work modulo $p$
+and write $f=\sum_{j\in J}a_j x^{u_j}$ with $J$ finite. Choose
+$t_0\in D$ so far to the left that $C_1(t_0)=0$ and every
+$(x^{u_j}X)(t_0)=\mathbf u(t_0)$. Choose $N_0$ so that
+$t_{N_0}=t_0+N_0v$ is to the right of all these supports. For
+$t_i=t_0+iv$, transport each fibre back to $G_{t_0}$ by $-iv$.
+Read a single fixed basis coordinate, possible since $m\ge1$.
+Let $X_{ij}$ and $c_i$ denote this coordinate of $x^{u_j}X$ and $C_1$.
+Since $g(fX-C_1)=0$ modulo $p$, evaluation at $t_{i+1}$ gives
+\[
+ \sum_j a_j X_{ij}-\sum_j a_j X_{i+1,j}=c_i-c_{i+1}.
+\]
+Sum for $0\le i<N_0$. The initial $X_{0j}$ all equal one, the last
+$X_{N_0,j}$ all equal zero, and $c_0=c_{N_0}=0$. Thus
+$\eps f=\sum_j a_j=0$ in $\F_p$, the desired contradiction.
+\end{proof}
+
+\section{Scope of the Lean checks}\label{lean}
+
+The accompanying file \texttt{HomologicalPisot.lean} imports only
+\texttt{Init}. The four results below were checked with a browser
+WebAssembly build reporting Lean 4.33.0-pre. They have no
+\texttt{sorry} declarations or added axioms. The file ends with
+\texttt{\#print axioms} commands. To repeat the check with a compatible
+Lean installation, run \texttt{lean HomologicalPisot.lean} in its directory.
+Theorem~\ref{obstruction} and Theorem~\ref{main} still require
+formalization.
+
+\begin{description}[style=nextline,leftmargin=1.1em,itemsep=5pt]
+\item[\texttt{merge\_equivalence}]
+Given persistence of descendant equality, the existential relation
+is an equivalence relation. The instance for labelled subdivision
+still requires the definition and persistence proof for descendants.
+
+\item[\texttt{cut\_identity}]
+This verifies \eqref{indicator} pointwise using four Boolean tests
+for membership in right rays starting at $s,t,0,v$. The absence of
+an ordering hypothesis between $t$ and $0$ covers the empty row and
+the negative-endpoint case. The construction of the stack and
+transport of labels remain mathematical inputs.
+
+\item[\texttt{filtered\_product}]
+This is the induction in Lemma~\ref{filtered}, abstracted over a
+filtration. In the intended instance use $\mathrm{mem}(i,a)$ for
+$a\in\mm^i$, a list enumerating the $n$ columns, and maps
+$A_i,O_i,L_i$ with error rows $E_i$. The code derives vanishing of all
+observations and membership of the terminal vector in level $k$.
+It assumes the decomposition and small-entry conditions. The finite-field
+factorization and its lift above prove them on paper.
+
+\item[\texttt{tail\_obstruction}]
+This proves the conclusion $\sum a_j=0$ from the finite difference
+equations and endpoint values in the second proof. The parameters
+are explicit elementary operation laws. To apply it over $\F_p$ one still needs
+the construction of the orbit and the transport of the coordinates.
+\end{description}
+
+The two algebraic checks report no axiom dependencies. The two geometric
+checks use Lean's standard propositional extensionality principle.
+
+\paragraph{Next steps in Lean.}
+One can first prove Lemma~\ref{filtered} for an arbitrary commutative
+ring $R$ with maximal ideal $\mathfrak a$. The following formulation
+keeps the tiling assumptions out of the first Mathlib file.
+\begin{enumerate}[itemsep=2pt]
+\item Use $\mathrm{Fin}\,n$ for the columns. Construct the filtration from
+$\mathfrak a^i$ using $\mathfrak a\,\mathfrak a^i=\mathfrak a^{i+1}$.
+Identify \texttt{dot} on the full list of coordinates with one entry
+of the matrix-vector product.
+\item Over $R/\mathfrak a$, assume
+$\overline\Pi D_*=H\overline\Pi$, $H$ invertible, $\overline\Pi$
+surjective and $\operatorname{rank}D_*\le d$. Choose a right inverse
+$S_0$ of $\overline\Pi$. Prove $D_*=D_*S_0\overline\Pi$ by applying
+the kernel equality to $x-S_0\overline\Pi x$.
+\item For $k$ factors with common reduction $D_*$, define the $O_i$
+backwards and lift $D_*S_0H^{-(k-i)}$ entrywise. Apply
+\texttt{filtered\_product} with target $R^d$. Only afterwards specialize
+the factors to those of $P_k$.
+\end{enumerate}
+The next tasks are Proposition~\ref{quant}, the deduction of
+\eqref{approx} and the application of Krull intersection to the ambient
+quotient. The geometric work can proceed separately up to
+\eqref{cutrel} and \eqref{counts}. For the unit conclusion alone,
+one can use the dense domain from Section~\ref{family} and the overlap
+criterion, bypassing the identification with the MEF and the integral
+in \eqref{slow}. The return coding and cohomology computation are still
+needed.
+
+\begingroup\small
+\begin{thebibliography}{ABBLS}
+\setlength{\itemsep}{4pt}
+\bibitem[ABBLS]{survey}
+S. Akiyama, M. Barge, V. Berth\'e, J.-Y. Lee and A. Siegel,
+\href{https://www.irif.fr/~berthe/Articles/AkiyamaBargeBertheLeeSiegel.pdf}{On the Pisot substitution conjecture},
+in \emph{Mathematics of Aperiodic Order}, Progr. Math. 309,
+Birkh\"auser, 2015, 33--72. See Sec.~4 and Theorem 5.6.
+
+\bibitem[Bar]{bar}
+M. Barge, \href{https://doi.org/10.24033/bsmf.2691}{Factors of Pisot tiling spaces and the Coincidence Rank Conjecture},
+\emph{Bull. Soc. Math. France} \textbf{143} (2015), 357--381.
+Numbering follows the published version, especially pp.~362 and 375--379.
+
+\bibitem[BBJS]{bbjs}
+M. Barge, H. Bruin, L. Jones and L. Sadun,
+\href{https://arxiv.org/abs/1001.2027}{Homological Pisot substitutions and exact regularity},
+\emph{Israel J. Math.} \textbf{188} (2012), 281--300.
+Page and example references use the preprint, arXiv:1001.2027.
+
+\bibitem[Draft]{draft}
+\emph{Pure Discrete Spectrum for Irreducible Pisot Substitutions},
+supplied draft dated 6 December 2026, especially Secs.~5--11.
+Its provenance note credits Dan Rust's direction of an AI exposition
+of the \href{https://github.com/AMcRoberts/RavelLeanLib}{RavelLeanLib}
+development attributed to AMcRoberts.
+
+\bibitem[Sol]{sol}
+B. Solomyak, \href{https://doi.org/10.1007/PL00009386}{Nonperiodicity implies unique composition for self-similar translationally finite tilings},
+\emph{Discrete Comput. Geom.} \textbf{20} (1998), 265--279.
+
+\bibitem[Stacks]{stacks}
+The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/00IP}{Krull's intersection theorem},
+Lemma 10.51.4, and
+\href{https://stacks.math.columbia.edu/tag/0BNH}{Completion for Noetherian rings},
+Sec.~10.97, in particular
+\href{https://stacks.math.columbia.edu/tag/00MC}{Tag 00MC}.
+\end{thebibliography}
+\endgroup
+\end{document}
